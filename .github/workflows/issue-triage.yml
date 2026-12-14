@@ -1,0 +1,67 @@
+# Copy this workflow into RobertsLab/resources/.github/workflows/lab-memory-triage.yml
+# Required repository secrets:
+#   LAB_MEMORY_URL     -> e.g. https://raven-memory.your-domain.edu (or Tailscale Funnel URL)
+#   LAB_MEMORY_API_KEY -> matches LAB_MEMORY_API_KEY in raven's .env
+
+name: Related Lab Memory Triage
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Query Roberts Lab Memory Bot on raven
+        id: memory
+        env:
+          LAB_MEMORY_URL: ${{ secrets.LAB_MEMORY_URL }}
+          LAB_MEMORY_API_KEY: ${{ secrets.LAB_MEMORY_API_KEY }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          REPO_NAME: ${{ github.repository }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, urllib.request
+
+          payload = json.dumps({
+              "repo": os.environ["REPO_NAME"],
+              "issue_number": int(os.environ["ISSUE_NUMBER"]),
+              "title": os.environ["ISSUE_TITLE"],
+              "body": os.environ.get("ISSUE_BODY", ""),
+              "post_comment": False,
+          }).encode("utf-8")
+
+          req = urllib.request.Request(
+              f"{os.environ['LAB_MEMORY_URL'].rstrip('/')}/triage-issue",
+              data=payload,
+              headers={
+                  "Content-Type": "application/json",
+                  "Authorization": f"Bearer {os.environ['LAB_MEMORY_API_KEY']}",
+              },
+              method="POST",
+          )
+          with urllib.request.urlopen(req, timeout=90) as resp:
+              data = json.loads(resp.read().decode("utf-8"))
+
+          with open("comment.md", "w", encoding="utf-8") as f:
+              f.write(data["comment_md"])
+          EOF
+
+      - name: Post collapsible Related Lab Memory comment
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('comment.md', 'utf8');
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body,
+            });

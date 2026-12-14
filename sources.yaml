@@ -1,0 +1,33 @@
+# Phase 1 sources for Roberts Lab Memory Bot
+# Add more project repos or student notebooks in Phase 2!
+
+repos:
+  - repo: RobertsLab/resources
+    source_type: handbook
+    branch: master
+    web_base_url: https://robertslab.github.io/resources
+    include_globs:
+      - "docs/**/*.md"
+      - "docs/**/*.qmd"
+      - "README.md"
+    exclude_globs:
+      - "**/node_modules/**"
+      - "**/_site/**"
+    ingest_issues: true
+    ingest_discussions: false
+
+  - repo: RobertsLab/sams-notebook
+    source_type: notebook
+    branch: master
+    default_author: "Sam White"
+    web_base_url: https://robertslab.github.io/sams-notebook
+    include_globs:
+      - "posts/**/*.qmd"
+      - "posts/**/*.md"
+      - "_posts/**/*.md"
+      - "README.md"
+    exclude_globs:
+      - "**/_site/**"
+      - "**/docs/**"
+    ingest_issues: false
+    ingest_discussions: false

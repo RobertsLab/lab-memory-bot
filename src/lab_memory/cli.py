@@ -12,7 +12,11 @@ from lab_memory.config import get_settings
 from lab_memory.db import get_conn, get_db_stats
 from lab_memory.ingest.pipeline import run_ingestion
 from lab_memory.mcp_server import run_mcp_stdio
-from lab_memory.triage import build_issue_triage_comment, post_github_issue_comment
+from lab_memory.triage import (
+    build_issue_triage_comment,
+    post_github_issue_comment,
+    watch_and_triage_issues,
+)
 
 app = typer.Typer(help="Roberts Lab Memory Bot CLI")
 console = Console()
@@ -101,3 +105,29 @@ def triage_issue_cmd(
             github_token=cfg.github_token,
         )
         console.print(f"[green]Posted comment:[/] {res.get('html_url')}")
+
+
+@app.command("watch-issues")
+def watch_issues_cmd(
+    repo: str = typer.Option("RobertsLab/resources", help="GitHub repo to watch for new issues."),
+    since_minutes: int = typer.Option(
+        60, help="Only triage open issues created within the last N minutes."
+    ),
+    dry_run: bool = typer.Option(
+        False, "--dry-run", help="Generate comments locally without posting to GitHub."
+    ),
+) -> None:
+    """Poll GitHub for newly opened issues and post a 'Related Lab Memory' comment."""
+    results = watch_and_triage_issues(
+        repo=repo,
+        since_minutes=since_minutes,
+        dry_run=dry_run,
+    )
+    if not results:
+        console.print(f"[dim]No new untriaged issues in {repo} (last {since_minutes}m).[/dim]")
+        return
+    for item in results:
+        status = "DRY-RUN" if item["dry_run"] else f"POSTED -> {item['posted_url']}"
+        console.print(f"[bold green]#{item['issue_number']}[/] {item['title']} ({status})")
+        if item["dry_run"]:
+            console.print(Markdown(item["comment_md"]))

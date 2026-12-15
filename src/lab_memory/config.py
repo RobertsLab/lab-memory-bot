@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     database_url: str = "postgresql://labmemory:changeme_on_raven@localhost:5433/labmemory"
     lab_memory_api_key: str = ""
 
-    claude_query_model: str = "claude-sonnet-4-20250514"
+    claude_query_model: str = "claude-sonnet-4-6"
     claude_enrich_model: str = "claude-haiku-4-5-20251001"
     embedding_model: str = "BAAI/bge-base-en-v1.5"
 

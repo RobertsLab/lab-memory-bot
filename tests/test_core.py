@@ -88,3 +88,13 @@ def test_slack_mrkdwn_and_mention_strip():
     assert "*Answer*" in out
     assert "*Klone Guide*" in out
     assert "<https://robertslab.github.io/resources|Handbook>" in out
+
+
+def test_glob_matches_zero_or_more_directories():
+    from lab_memory.ingest.github_sync import _matches_any
+
+    patterns = ["docs/**/*.md", "docs/**/*.qmd", "README.md"]
+    assert _matches_any("docs/Computing-Hardware.md", patterns)
+    assert _matches_any("docs/sub/nested/Page.md", patterns)
+    assert _matches_any("README.md", patterns)
+    assert not _matches_any("other/Computing-Hardware.md", patterns)

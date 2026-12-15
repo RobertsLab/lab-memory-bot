@@ -87,8 +87,21 @@ def sync_git_repo(repo: str, branch: str, cache_dir: Path) -> tuple[Path, str]:
     return local_dir, sha
 
 
+def _glob_matches(rel_path: str, pattern: str) -> bool:
+    """Match POSIX paths against glob patterns where `**/` matches zero or more directories."""
+    if fnmatch.fnmatch(rel_path, pattern):
+        return True
+    # fnmatch requires a literal '/' for '**/', so collapse '**/' to also match direct children
+    collapsed = pattern
+    while "**/" in collapsed:
+        collapsed = collapsed.replace("**/", "", 1)
+        if fnmatch.fnmatch(rel_path, collapsed):
+            return True
+    return False
+
+
 def _matches_any(rel_path: str, patterns: list[str]) -> bool:
-    return any(fnmatch.fnmatch(rel_path, pat) for pat in patterns)
+    return any(_glob_matches(rel_path, pat) for pat in patterns)
 
 
 def collect_repo_documents(

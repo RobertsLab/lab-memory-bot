@@ -13,6 +13,8 @@ class Settings(BaseSettings):
 
     anthropic_api_key: str = ""
     github_token: str = ""
+    slack_bot_token: str = ""
+    slack_app_token: str = ""
     database_url: str = "postgresql://labmemory:changeme_on_raven@localhost:5433/labmemory"
     lab_memory_api_key: str = ""
 

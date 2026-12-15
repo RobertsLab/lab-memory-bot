@@ -77,3 +77,14 @@ def test_sources_yaml_valid():
     repo_names = {r.repo for r in repos}
     assert "RobertsLab/resources" in repo_names
     assert "RobertsLab/sams-notebook" in repo_names
+
+
+def test_slack_mrkdwn_and_mention_strip():
+    from lab_memory.slack_bot import markdown_to_slack_mrkdwn, strip_bot_mention
+
+    assert strip_bot_mention("<@U0123ABCD> How do I use klone?") == "How do I use klone?"
+    md = "## Answer\nSee **Klone Guide** at [Handbook](https://robertslab.github.io/resources)."
+    out = markdown_to_slack_mrkdwn(md)
+    assert "*Answer*" in out
+    assert "*Klone Guide*" in out
+    assert "<https://robertslab.github.io/resources|Handbook>" in out

@@ -12,6 +12,7 @@ from lab_memory.config import get_settings
 from lab_memory.db import get_conn, get_db_stats
 from lab_memory.ingest.pipeline import run_ingestion
 from lab_memory.mcp_server import run_mcp_stdio
+from lab_memory.slack_bot import run_slack_bot
 from lab_memory.triage import (
     build_issue_triage_comment,
     post_github_issue_comment,
@@ -81,6 +82,12 @@ def stats() -> None:
 def mcp() -> None:
     """Run the MCP server over stdio (for Claude Code / IDE integration)."""
     run_mcp_stdio()
+
+
+@app.command()
+def slack() -> None:
+    """Run the Slack Socket Mode bot (genefish.slack.com)."""
+    run_slack_bot()
 
 
 @app.command("triage-issue")

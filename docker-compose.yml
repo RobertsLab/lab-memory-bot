@@ -44,6 +44,23 @@ services:
       timeout: 5s
       retries: 3
 
+  slack:
+    build: .
+    container_name: lab-memory-slack
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-labmemory}:${POSTGRES_PASSWORD:-changeme_on_raven}@db:5432/${POSTGRES_DB:-labmemory}
+      FASTEMBED_CACHE_PATH: /data/models
+    volumes:
+      - model_cache:/data/models
+      - ./sources.yaml:/app/sources.yaml:ro
+    command: ["lab-memory", "slack"]
+
 volumes:
   pgdata:
   repo_cache:

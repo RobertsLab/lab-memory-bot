@@ -14,6 +14,11 @@ All indexed sources are defined in **[sources.yaml](sources.yaml)** (the single 
 | :--- | :--- | :--- | :--- |
 | **[RobertsLab/resources](https://github.com/RobertsLab/resources)** | Lab Handbook | `docs/**/*.md`, `docs/**/*.qmd`, `README.md` (protocols, onboarding, `klone`/`raven`/`gannet` docs) | **Yes** (issues + comments) |
 | **[RobertsLab/sams-notebook](https://github.com/RobertsLab/sams-notebook)** | Lab Notebook | `posts/**/*.qmd`, `posts/**/*.md`, `_posts/**/*.md`, `README.md` | No |
+| **[RobertsLab/tusk](https://robertslab.github.io/tusk/)** | Lab Reference / Modules | `**/*.qmd`, `**/*.md` | No |
+| **[RobertsLab/current-findings](https://robertslab.github.io/current-findings)** | Research Reports | `**/*.qmd`, `**/*.md`, `**/*.Rmd` | No |
+| **[sr320/framework-sentinel](https://sr320.github.io/framework-sentinel/)** | Project Docs | `**/*.qmd`, `**/*.md` | No |
+| **[sr320/conditioning-atlas](https://sr320.github.io/conditioning-atlas/)** | Project Docs | `**/*.qmd`, `**/*.md` | No |
+| **[sr320/project-cpg-me](https://sr320.github.io/project-cpg-me/)** | Project Docs | `**/*.qmd`, `**/*.md` | No |
 
 To inspect live document counts and date ranges currently in Postgres on `raven`:
 ```bash

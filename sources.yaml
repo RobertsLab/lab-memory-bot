@@ -31,3 +31,79 @@ repos:
       - "**/docs/**"
     ingest_issues: false
     ingest_discussions: false
+
+  - repo: RobertsLab/tusk
+    source_type: handbook
+    branch: main
+    web_base_url: https://robertslab.github.io/tusk
+    include_globs:
+      - "**/*.qmd"
+      - "**/*.md"
+    exclude_globs:
+      - "**/_site/**"
+      - "**/.quarto/**"
+      - "**/*_files/**"
+      - "**/node_modules/**"
+    ingest_issues: false
+    ingest_discussions: false
+
+  - repo: RobertsLab/current-findings
+    source_type: repo_doc
+    branch: main
+    web_base_url: https://robertslab.github.io/current-findings
+    include_globs:
+      - "**/*.qmd"
+      - "**/*.md"
+      - "**/*.Rmd"
+    exclude_globs:
+      - "**/_site/**"
+      - "**/.quarto/**"
+      - "**/*_files/**"
+      - "**/*_cache/**"
+    ingest_issues: false
+    ingest_discussions: false
+
+  - repo: sr320/framework-sentinel
+    source_type: repo_doc
+    branch: main
+    default_author: "Steven Roberts"
+    web_base_url: https://sr320.github.io/framework-sentinel
+    include_globs:
+      - "**/*.qmd"
+      - "**/*.md"
+    exclude_globs:
+      - "**/_site/**"
+      - "**/.quarto/**"
+      - "**/*_files/**"
+    ingest_issues: false
+    ingest_discussions: false
+
+  - repo: sr320/conditioning-atlas
+    source_type: repo_doc
+    branch: main
+    default_author: "Steven Roberts"
+    web_base_url: https://sr320.github.io/conditioning-atlas
+    include_globs:
+      - "**/*.qmd"
+      - "**/*.md"
+    exclude_globs:
+      - "**/_site/**"
+      - "**/.quarto/**"
+      - "**/*_files/**"
+    ingest_issues: false
+    ingest_discussions: false
+
+  - repo: sr320/project-cpg-me
+    source_type: repo_doc
+    branch: main
+    default_author: "Steven Roberts"
+    web_base_url: https://sr320.github.io/project-cpg-me
+    include_globs:
+      - "**/*.qmd"
+      - "**/*.md"
+    exclude_globs:
+      - "**/_site/**"
+      - "**/.quarto/**"
+      - "**/*_files/**"
+    ingest_issues: false
+    ingest_discussions: false

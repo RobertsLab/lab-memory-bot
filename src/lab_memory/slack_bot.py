@@ -6,7 +6,7 @@ import logging
 import re
 
 from slack_bolt import App
-from slack_bolt.adapter.socket_mode import SocketModeHandler
+from slack_bolt.adapter.socket_mode.websocket_client import SocketModeHandler
 
 from lab_memory.agent.query_agent import ask_lab_memory
 from lab_memory.config import Settings, get_settings
@@ -121,5 +121,5 @@ def run_slack_bot(settings: Settings | None = None) -> None:
             cfg=cfg,
         )
 
-    handler = SocketModeHandler(app, cfg.slack_app_token)
+    handler = SocketModeHandler(app, cfg.slack_app_token, ping_interval=15)
     handler.start()
